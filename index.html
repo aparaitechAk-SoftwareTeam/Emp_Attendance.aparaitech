@@ -3,55 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Aparaitech Software | Complete HRMS - Manual Employee Registration</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <title>Aparaitech HRMS | Employee Attendance Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', system-ui, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; }
-        
-        /* Auth Screens */
         .auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
         .auth-card { background: white; border-radius: 32px; padding: 2.5rem; max-width: 500px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); text-align: center; }
         .company-logo { font-size: 3rem; }
         .company-name { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #0f2b3d, #1e5a7a); background-clip: text; -webkit-background-clip: text; color: transparent; }
         .auth-title { font-size: 1.2rem; font-weight: 600; color: #475569; margin-top: 0.5rem; }
-        .role-selector { display: flex; gap: 0.5rem; margin: 1.5rem 0; background: #f1f5f9; padding: 0.5rem; border-radius: 60px; flex-wrap: wrap; }
+        .role-selector { display: flex; gap: 0.5rem; margin: 1.5rem 0; background: #f1f5f9; padding: 0.5rem; border-radius: 60px; }
         .role-btn { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 40px; font-weight: 600; cursor: pointer; font-family: inherit; }
         .role-btn.active { background: #1e5a7a; color: white; }
         .input-group { margin-bottom: 1.2rem; text-align: left; }
         .input-group label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
-        .auth-input { width: 100%; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 20px; font-size: 0.95rem; font-family: inherit; }
+        .auth-input { width: 100%; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 20px; font-size: 0.95rem; }
         .auth-input:focus { outline: none; border-color: #1e5a7a; box-shadow: 0 0 0 3px rgba(30,90,122,0.15); }
         .auth-btn { width: 100%; background: #1e5a7a; color: white; border: none; padding: 14px; border-radius: 40px; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
-        
-        /* Main App */
         .app-container { display: none; max-width: 1600px; margin: 0 auto; padding: 1.5rem; }
         .navbar { background: white; border-radius: 24px; padding: 1rem 2rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         .logo-area { font-weight: 800; font-size: 1.3rem; background: linear-gradient(135deg, #1e5a7a, #0f2b3d); background-clip: text; -webkit-background-clip: text; color: transparent; }
         .user-info { display: flex; align-items: center; gap: 1rem; }
         .logout-btn { background: #f1f5f9; border: none; padding: 8px 20px; border-radius: 40px; cursor: pointer; font-weight: 500; }
-        
-        /* Dashboard */
         .admin-dashboard { display: flex; flex-direction: column; gap: 1.8rem; }
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
         .stat-card { background: white; border-radius: 24px; padding: 1.2rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        .stat-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .stat-card .icon { font-size: 2rem; }
         .stat-card .value { font-size: 1.8rem; font-weight: 800; color: #1e5a7a; }
-        .stat-card .label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; }
-        
         .section-card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1.8rem; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; }
-        .section-header h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 0.5rem; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.75rem; }
+        .section-header h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; }
         .filter-bar { display: flex; gap: 0.8rem; flex-wrap: wrap; }
         .filter-input { padding: 8px 16px; border: 1px solid #e2e8f0; border-radius: 40px; font-size: 0.85rem; }
-        
         .data-table { width: 100%; border-collapse: collapse; overflow-x: auto; display: block; }
         .data-table th, .data-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; }
-        .data-table th { background: #f8fafc; font-weight: 700; color: #1e5a7a; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        .data-table tr:hover { background: #f8fafc; }
-        
+        .data-table th { background: #f8fafc; font-weight: 700; color: #1e5a7a; font-size: 0.75rem; text-transform: uppercase; }
         .status-badge { padding: 4px 12px; border-radius: 40px; font-size: 0.7rem; font-weight: 600; display: inline-block; }
         .status-full { background: #dcfce7; color: #166534; }
         .status-half { background: #fed7aa; color: #9a3412; }
@@ -59,14 +48,12 @@
         .status-active { background: #dcfce7; color: #166534; }
         .status-inactive { background: #fee2e2; color: #991b1b; }
         .status-checkedin { background: #dbeafe; color: #1e40af; }
-        
-        .btn-icon { background: none; border: none; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: 0.2s; }
+        .btn-icon { background: none; border: none; cursor: pointer; padding: 6px 10px; border-radius: 8px; }
         .btn-icon:hover { background: #f1f5f9; }
         .btn-danger:hover { color: #dc2626; background: #fee2e2; }
         .g-button { background: #1e5a7a; color: white; border: none; padding: 10px 20px; border-radius: 40px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; }
         .g-button.excel { background: #15803d; }
         .g-button.danger { background: #dc2626; }
-        
         .today-card { background: linear-gradient(135deg, #1e5a7a, #154a64); color: white; border-radius: 28px; padding: 1.8rem; margin-bottom: 1.8rem; }
         .today-info { display: flex; gap: 2rem; flex-wrap: wrap; }
         .today-item { background: rgba(255,255,255,0.15); padding: 0.8rem 1.5rem; border-radius: 20px; }
@@ -76,22 +63,20 @@
         .rule-card { background: #fefce8; border-left: 5px solid #eab308; padding: 1rem; border-radius: 20px; margin: 1rem 0; }
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 24px; border-radius: 60px; z-index: 2000; animation: fadeInOut 2.5s ease; }
         @keyframes fadeInOut { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
-        
-        .add-emp-btn { background: #1e5a7a; color: white; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .live-badge { background: #22c55e; color: white; font-size: 0.6rem; padding: 2px 8px; border-radius: 20px; margin-left: 8px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+        .mark-btn { background: #8b5cf6; color: white; border: none; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; cursor: pointer; margin-left: 5px; }
+        .mark-btn:hover { background: #7c3aed; }
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
         .modal-content { background: white; border-radius: 28px; padding: 2rem; max-width: 550px; width: 90%; max-height: 85vh; overflow-y: auto; }
         .modal-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
         .close-modal { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-        
-        .live-badge { background: #22c55e; color: white; font-size: 0.6rem; padding: 2px 8px; border-radius: 20px; margin-left: 8px; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
-        
         @media (max-width: 768px) { .data-table { font-size: 0.7rem; } .filter-bar { flex-direction: column; } }
     </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN SCREEN (Demo hint removed) -->
 <div id="authScreen" class="auth-container">
     <div class="auth-card">
         <div class="company-logo">⚡</div>
@@ -102,30 +87,22 @@
             <button class="role-btn" data-role="employee">👨‍💻 Employee Login</button>
         </div>
         <form id="loginForm">
-            <div class="input-group">
-                <label>📧 Email</label>
-                <input type="text" id="loginEmail" class="auth-input" placeholder="Enter your email" required>
-            </div>
-            <div class="input-group">
-                <label>🔒 Password</label>
-                <input type="password" id="loginPassword" class="auth-input" placeholder="Enter password" required>
-            </div>
+            <div class="input-group"><label>📧 Email</label><input type="text" id="loginEmail" class="auth-input" placeholder="Enter your email" required></div>
+            <div class="input-group"><label>🔒 Password</label><input type="password" id="loginPassword" class="auth-input" placeholder="Enter password" required></div>
             <button type="submit" class="auth-btn">🔓 Sign In</button>
         </form>
-        <div style="margin-top: 1rem; font-size: 0.7rem; color: #94a3b8; text-align: center;">
-            <i class="fas fa-building"></i> Aparaitech Software Pvt Ltd
-        </div>
+        <!-- No demo hint / credentials displayed -->
     </div>
 </div>
 
 <!-- MAIN APP -->
 <div id="appContainer" class="app-container">
     <div class="navbar">
-        <div class="logo-area"><i class="fas fa-chart-line"></i> Aparaitech · HRMS Portal</div>
+        <div class="logo-area"><i class="fas fa-chart-line"></i> Aparaitech HRMS</div>
         <div class="user-info"><span id="userNameDisplay"><i class="fas fa-user-circle"></i> User</span><button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
     </div>
     
-    <!-- Admin Portal -->
+    <!-- Admin Panel -->
     <div id="adminPanel" style="display: none;">
         <div class="admin-dashboard">
             <div class="stats-grid">
@@ -138,57 +115,30 @@
                 <div class="stat-card"><div class="icon">🔴</div><div class="value" id="statCheckedInNow">0</div><div class="label">Checked In Now</div></div>
             </div>
             
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-                <button class="add-emp-btn" id="openAddEmployeeModal"><i class="fas fa-user-plus"></i> Manual Employee Registration</button>
-                <div><button class="g-button excel" id="exportExcelBtn"><i class="fas fa-file-excel"></i> Export Attendance</button>
+            <div style="display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <button class="g-button excel" id="exportExcelBtn"><i class="fas fa-file-excel"></i> Export Attendance</button>
                 <button class="g-button" id="exportEmployeesBtn" style="background:#16a34a;"><i class="fas fa-users"></i> Export Employees</button>
-                <button class="g-button danger" id="clearAttendanceBtn"><i class="fas fa-trash"></i> Clear Attendance</button></div>
+                <button class="g-button danger" id="clearAttendanceBtn"><i class="fas fa-trash"></i> Clear Attendance</button>
             </div>
             
-            <!-- Live Checked-In Employees -->
+            <!-- Live Checked In -->
             <div class="section-card">
-                <div class="section-header">
-                    <h2><i class="fas fa-eye"></i> Live: Employees Checked In Today <span class="live-badge">LIVE</span></h2>
-                    <div class="filter-bar"><input type="text" id="liveSearchInput" class="filter-input" placeholder="🔍 Search..." style="width: 200px;"></div>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table">
-                        <thead><tr><th>EMP ID</th><th>NAME</th><th>DEPARTMENT</th><th>CHECK-IN TIME</th><th>STATUS</th></tr></thead>
-                        <tbody id="liveCheckedInBody"></tbody>
-                    </table>
-                </div>
+                <div class="section-header"><h2><i class="fas fa-eye"></i> Live: Checked In Today <span class="live-badge">LIVE</span></h2><div class="filter-bar"><input type="text" id="liveSearchInput" class="filter-input" placeholder="🔍 Search"></div></div>
+                <div style="overflow-x: auto;"><table class="data-table"><thead><tr><th>EMP ID</th><th>NAME</th><th>DEPARTMENT</th><th>CHECK-IN TIME</th><th>STATUS</th></tr></thead><tbody id="liveCheckedInBody"></tbody></table></div>
             </div>
             
-            <!-- Employee Directory -->
+            <!-- Employee Directory (32 Pre‑registered, no registration form) -->
             <div class="section-card">
-                <div class="section-header">
-                    <h2><i class="fas fa-users"></i> Employee Directory</h2>
-                    <div class="filter-bar"><input type="text" id="empSearchInput" class="filter-input" placeholder="🔍 Search by ID, name, email..." style="width: 250px;"></div>
-                </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table">
-                        <thead><tr><th>EMP ID</th><th>NAME</th><th>EMAIL</th><th>CONTACT</th><th>DEPARTMENT</th><th>JOIN DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
-                        <tbody id="employeeTableBody"></tbody>
-                    </table>
-                </div>
+                <div class="section-header"><h2><i class="fas fa-users"></i> Employee Directory (All Pre‑registered)</h2><div class="filter-bar"><input type="text" id="empSearchInput" class="filter-input" placeholder="🔍 Search"></div></div>
+                <div style="overflow-x: auto;"><table class="data-table"><thead><tr><th>EMP ID</th><th>NAME</th><th>EMAIL</th><th>DEPARTMENT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="employeeTableBody"></tbody></table></div>
             </div>
             
             <!-- Attendance Report -->
             <div class="section-card">
-                <div class="section-header">
-                    <h2><i class="fas fa-calendar-alt"></i> Attendance Report</h2>
-                    <div class="filter-bar">
-                        <input type="text" id="attSearchInput" class="filter-input" placeholder="🔍 Employee..." style="width: 180px;">
-                        <input type="date" id="dateFilterInput" class="filter-input" style="width: 140px;">
-                        <select id="statusFilterInput" class="filter-input"><option value="">All Status</option><option value="full-day">Full Day</option><option value="half-day">Half Day</option><option value="quarter-day">Quarter Day</option></select>
-                    </div>
+                <div class="section-header"><h2><i class="fas fa-calendar-alt"></i> Attendance Report (All Days Stored)</h2>
+                    <div class="filter-bar"><input type="text" id="attSearchInput" placeholder="🔍 Employee"><input type="date" id="dateFilterInput"><select id="statusFilterInput"><option value="">All Status</option><option value="full-day">Full Day</option><option value="half-day">Half Day</option><option value="quarter-day">Quarter Day</option></select></div>
                 </div>
-                <div style="overflow-x: auto;">
-                    <table class="data-table">
-                        <thead><tr><th>DATE</th><th>EMP ID</th><th>EMPLOYEE</th><th>DEPARTMENT</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>HOURS</th><th>STATUS</th><th>ACTION</th></tr></thead>
-                        <tbody id="attendanceTableBody"></tbody>
-                    </table>
-                </div>
+                <div style="overflow-x: auto;"><table class="data-table"><thead><tr><th>DATE</th><th>EMP ID</th><th>EMPLOYEE</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>HOURS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="attendanceTableBody"></tbody></table></div>
             </div>
         </div>
     </div>
@@ -197,61 +147,99 @@
     <div id="employeePanel" style="display: none;">
         <div class="today-card">
             <h3><i class="fas fa-calendar-day"></i> Today's Attendance</h3>
-            <div class="today-info">
-                <div class="today-item"><div class="today-label">📅 Date</div><div class="today-value" id="todayDate">—</div></div>
-                <div class="today-item"><div class="today-label">🕐 Check-In</div><div class="today-value" id="todayCheckIn">Not checked in</div></div>
-                <div class="today-item"><div class="today-label">🕒 Check-Out</div><div class="today-value" id="todayCheckOut">Not checked out</div></div>
-                <div class="today-item"><div class="today-label">📊 Status</div><div class="today-value" id="todayStatus">—</div></div>
-            </div>
+            <div class="today-info"><div class="today-item"><div class="today-label">📅 Date</div><div class="today-value" id="todayDate">—</div></div><div class="today-item"><div class="today-label">🕐 Check-In</div><div class="today-value" id="todayCheckIn">Not checked in</div></div><div class="today-item"><div class="today-label">🕒 Check-Out</div><div class="today-value" id="todayCheckOut">Not checked out</div></div><div class="today-item"><div class="today-label">📊 Status</div><div class="today-value" id="todayStatus">—</div></div></div>
             <div class="action-buttons"><button class="btn-checkin" id="checkInBtn" onclick="performCheckIn()"><i class="fas fa-sign-in-alt"></i> Check In</button><button class="btn-checkout" id="checkOutBtn" onclick="performCheckOut()"><i class="fas fa-sign-out-alt"></i> Check Out</button></div>
-            <div class="rule-card" style="background: rgba(255,255,255,0.1);"><small><i class="fas fa-clock"></i> Rules: 10:15-11:00 AM = Quarter | 11:00-4:30 PM = Half | 5:00-7:00 PM = Quarter</small></div>
+            <div class="rule-card"><small><i class="fas fa-clock"></i> Rules: 10:15-11:00 AM = Quarter | 11:00-4:30 PM = Half | 5:00-7:00 PM = Quarter</small></div>
         </div>
         <div class="section-card"><h2><i class="fas fa-history"></i> My Attendance History</h2><div style="overflow-x: auto;"><table class="data-table"><thead><tr><th>DATE</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>HOURS</th><th>STATUS</th><th>REASON</th></tr></thead><tbody id="empHistoryBody"></tbody></table></div></div>
     </div>
 </div>
 
-<!-- Add Employee Modal (Manual Registration) -->
-<div id="addEmployeeModal" class="modal">
+<!-- Modal: Admin Mark Attendance for any day -->
+<div id="markAttendanceModal" class="modal">
     <div class="modal-content">
-        <div class="modal-header"><h3><i class="fas fa-user-plus"></i> Manual Employee Registration</h3><button class="close-modal" onclick="closeAddEmployeeModal()">&times;</button></div>
-        <form id="addEmployeeForm">
-            <div class="input-group"><label>👤 Full Name *</label><input type="text" id="newEmpName" class="auth-input" required></div>
-            <div class="input-group"><label>🆓 Employee ID *</label><input type="text" id="newEmpId" class="auth-input" placeholder="e.g., AP1001, EMP001" required></div>
-            <div class="input-group"><label>📧 Email *</label><input type="email" id="newEmpEmail" class="auth-input" required></div>
-            <div class="input-group"><label>📞 Contact Number</label><input type="tel" id="newEmpContact" class="auth-input" placeholder="+91 XXXXXXXXXX"></div>
-            <div class="input-group"><label>🏢 Department</label><select id="newEmpDept" class="auth-input"><option>Engineering</option><option>Product</option><option>Sales</option><option>HR</option><option>Marketing</option><option>Finance</option></select></div>
-            <div class="input-group"><label>📅 Join Date</label><input type="date" id="newEmpJoinDate" class="auth-input" required></div>
-            <div class="input-group"><label>🔑 Set Password *</label><input type="text" id="newEmpPassword" class="auth-input" placeholder="Enter custom password" required></div>
-            <button type="submit" class="auth-btn">✅ Register Employee</button>
+        <div class="modal-header"><h3><i class="fas fa-calendar-check"></i> Mark Attendance for Employee</h3><button class="close-modal" onclick="closeMarkModal()">&times;</button></div>
+        <form id="markAttendanceForm">
+            <input type="hidden" id="markEmpEmail">
+            <div class="input-group"><label>👤 Employee</label><input type="text" id="markEmpName" class="auth-input" readonly></div>
+            <div class="input-group"><label>📅 Date</label><input type="date" id="markDate" class="auth-input" required></div>
+            <div class="input-group"><label>📊 Status</label><select id="markStatus" class="auth-input" required><option value="full-day">Full Day (9:30-18:30)</option><option value="half-day">Half Day (11:00-16:30)</option><option value="quarter-day">Quarter Day (10:15-11:00 or 17:00-19:00)</option></select></div>
+            <div class="input-group"><label>🕐 Check-In (optional)</label><input type="time" id="markCheckIn" class="auth-input"></div>
+            <div class="input-group"><label>🕒 Check-Out (optional)</label><input type="time" id="markCheckOut" class="auth-input"></div>
+            <div class="demo-hint" style="background:#eef2ff; padding:8px; border-radius:16px; font-size:0.7rem;"><i class="fas fa-database"></i> Overwrites existing attendance for that date.</div>
+            <button type="submit" class="auth-btn">💾 Store Attendance</button>
         </form>
     </div>
 </div>
 
 <script>
-    // Databases
+    // ---------- PRE‑DEFINED 32 EMPLOYEES (NO REGISTRATION, NO DEMO TEXT) ----------
+    const employeeListRaw = [
+        { name: "Pratik Pawar", email: "pratikumeshpawar@gmail.com" },
+        { name: "Akansha Atole", email: "akanshaatole0202@gmail.com" },
+        { name: "Aishwarya Shinde", email: "aishwaryashinde7101@gmail.com" },
+        { name: "Samiksha More", email: "msamiksha522@gmail.com" },
+        { name: "Alam Shaikh", email: "as8150508@gmail.com" },
+        { name: "Akshay Jadhav", email: "akshayb.jadhav00@gmail.com" },
+        { name: "Sunny Lonkar", email: "sunnylonkar6292@gmail.com" },
+        { name: "Siddhi Tambe", email: "siddhitambe0080@gmail.com" },
+        { name: "Shweta Shinde", email: "shwetashinde1391@gmail.com" },
+        { name: "Akshata Jagadale", email: "jagadaleakshata2004@gmail.com" },
+        { name: "Supriya Dhaygude", email: "supriyadhaygude0201@gmail.com" },
+        { name: "Riya Raut", email: "riyaraut1685@gmail.com" },
+        { name: "Rutuja Karnwar", email: "rutujakarnwar2003@gmail.com" },
+        { name: "Ritesh Sonporate", email: "riteshsonparote3@gmail.com" },
+        { name: "Ritul Chanchunkal", email: "ritulchinchulkar5@gmail.com" },
+        { name: "Liza Nagrale", email: "lizanagrale@gmail.com" },
+        { name: "Anurag Nand", email: "anunanad2004@gmail.com" },
+        { name: "Kiran Talekar", email: "kirantalekar999@gmail.com" },
+        { name: "Sumit Dhoke", email: "sdhoke984@gmail.com" },
+        { name: "Sujal Nimsarkar", email: "nimsujal.250104@gmail.com" },
+        { name: "Tanishq Junghare", email: "tanishqjunghare72@gmail.com" },
+        { name: "Prachi Kawade", email: "prachikawade09@gmail.com" },
+        { name: "Kurshna Dasarwad", email: "krishnadasarwad2@gmail.com" },
+        { name: "khushboo chouhan", email: "khushboochouhan9823@gmail.com" },
+        { name: "Poonam Suryawanshi", email: "poonamsuryawanshi154@gmail.com" },
+        { name: "Sujata Karche", email: "karchesujata57@gmail.com" },
+        { name: "Shweta Jagtap", email: "shwetaraut0103@gmail.com" },
+        { name: "Atharv Atole", email: "atharvatole4@gmail.com" },
+        { name: "Mangesh Jagtap", email: "mangeshjagtap2314@gmail.com" },
+        { name: "Kartik mane", email: "kartikmane55@gmail.com" },
+        { name: "viraj kale", email: "virajkale8407@gmail.com" }
+    ];
+
+    const DEFAULT_PWD = "Aparaitech123@";
     let attendanceDB = JSON.parse(localStorage.getItem('aparaitech_attendance_db')) || [];
     let activeSessions = JSON.parse(localStorage.getItem('aparaitech_active_sessions')) || {};
     let employeesDB = JSON.parse(localStorage.getItem('aparaitech_employees_db')) || [];
     let currentUser = null;
 
-    const COMPANY_PHONE = "+91 98765 43210";
-
-    function initDatabase() {
-        if(employeesDB.length === 0) {
-            employeesDB = [
-                { id: "ADMIN001", empId: "ADMIN001", name: "Administrator", email: "admin@aparaitech.com", password: "admin123", contact: "+91 99999 00001", department: "Management", joinDate: "2020-01-01", companyPhone: COMPANY_PHONE, role: "admin", status: "active", registeredAt: new Date().toISOString() },
-                { id: "EMP001", empId: "AP1001", name: "John Doe", email: "john.doe@aparaitech.com", password: "emp123", contact: "+91 98765 10001", department: "Engineering", joinDate: "2023-06-01", companyPhone: COMPANY_PHONE, role: "employee", status: "active", registeredAt: new Date().toISOString() },
-                { id: "EMP002", empId: "AP1002", name: "Sarah Chen", email: "sarah.chen@aparaitech.com", password: "emp123", contact: "+91 98765 10002", department: "Product", joinDate: "2023-08-15", companyPhone: COMPANY_PHONE, role: "employee", status: "active", registeredAt: new Date().toISOString() }
-            ];
+    // Build employees DB (only once, never allow manual registration)
+    function buildPredefinedEmployees() {
+        if (employeesDB.length === 0 || employeesDB.filter(e => e.role === 'employee').length !== employeeListRaw.length) {
+            employeesDB = [];
+            // Admin
+            employeesDB.push({ id: "ADMIN001", empId: "ADMIN001", name: "Administrator", email: "admin@aparaitech.com", password: "admin123", contact: "", department: "Management", joinDate: "2020-01-01", role: "admin", status: "active" });
+            // Employees with sequential IDs
+            let empCounter = 1001;
+            for (let emp of employeeListRaw) {
+                employeesDB.push({
+                    id: `EMP${empCounter}`, empId: `AP${empCounter}`, name: emp.name, email: emp.email, password: DEFAULT_PWD,
+                    contact: "", department: "Development", joinDate: new Date().toISOString().split('T')[0], role: "employee", status: "active"
+                });
+                empCounter++;
+            }
             saveEmployees();
         }
     }
-    
+
     function saveEmployees() { localStorage.setItem('aparaitech_employees_db', JSON.stringify(employeesDB)); }
-    function saveToDatabase() { localStorage.setItem('aparaitech_attendance_db', JSON.stringify(attendanceDB)); }
+    function saveAttendance() { localStorage.setItem('aparaitech_attendance_db', JSON.stringify(attendanceDB)); }
     function saveSessions() { localStorage.setItem('aparaitech_active_sessions', JSON.stringify(activeSessions)); }
 
-    // Attendance Rule Engine
+    // Helper functions
+    function getTodayStr() { return new Date().toISOString().split('T')[0]; }
+    function getCurrentTimeStr() { let n = new Date(); return `${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}`; }
     function timeToMinutes(t) { if(!t) return null; let [h,m]=t.split(':').map(Number); return h*60+m; }
     function getAttendanceStatus(checkIn, checkOut) {
         if(!checkIn||!checkOut) return 'pending';
@@ -264,218 +252,133 @@
     function getStatusReason(checkIn, checkOut) {
         if(!checkIn||!checkOut) return '';
         let inMin=timeToMinutes(checkIn), outMin=timeToMinutes(checkOut);
-        const qs1=10*60+15, qe1=11*60, hs=11*60, he=16*60+30, qs2=17*60, qe2=19*60;
-        if(inMin>=qs1&&inMin<=qe1) return `Quarter: Check-in at ${checkIn} (10:15-11:00 AM)`;
-        if(outMin>=qs2&&outMin<=qe2) return `Quarter: Check-out at ${checkOut} (5:00-7:00 PM)`;
-        if((inMin>=hs&&inMin<he)||(outMin<=he&&outMin>hs)) return `Half Day: Working in 11:00 AM-4:30 PM`;
+        if(inMin>=10*60+15 && inMin<=11*60) return `Quarter: Check-in at ${checkIn}`;
+        if(outMin>=17*60 && outMin<=19*60) return `Quarter: Check-out at ${checkOut}`;
+        if((inMin>=11*60 && inMin<16*60+30)||(outMin<=16*60+30 && outMin>11*60)) return `Half Day`;
         return `Full Day`;
     }
-    function calcHours(checkIn, checkOut) { let inMin=timeToMinutes(checkIn), outMin=timeToMinutes(checkOut); if(!inMin||!outMin||outMin<=inMin) return '0h 0m'; let d=outMin-inMin; return `${Math.floor(d/60)}h ${d%60}m`; }
-    function getTodayStr() { return new Date().toISOString().split('T')[0]; }
-    function getCurrentTimeStr() { let n=new Date(); return `${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}`; }
-    function getTodaySession(email) { const t=getTodayStr(); return activeSessions[email]&&activeSessions[email].date===t?activeSessions[email]:null; }
+    function calcHours(inT, outT) { let inMin=timeToMinutes(inT), outMin=timeToMinutes(outT); if(!inMin||!outMin||outMin<=inMin) return '0h 0m'; let d=outMin-inMin; return `${Math.floor(d/60)}h ${d%60}m`; }
+    function getTodaySession(email) { let t=getTodayStr(); return activeSessions[email]&&activeSessions[email].date===t?activeSessions[email]:null; }
 
-    // Employee Check-In/Out
+    // Admin: Mark Attendance
+    window.openMarkModal = function(email, name) {
+        document.getElementById('markEmpEmail').value = email;
+        document.getElementById('markEmpName').value = name;
+        document.getElementById('markDate').value = getTodayStr();
+        document.getElementById('markStatus').value = 'full-day';
+        document.getElementById('markCheckIn').value = '';
+        document.getElementById('markCheckOut').value = '';
+        document.getElementById('markAttendanceModal').style.display = 'flex';
+    }
+    function closeMarkModal() { document.getElementById('markAttendanceModal').style.display = 'none'; }
+    document.getElementById('markAttendanceForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let email = document.getElementById('markEmpEmail').value;
+        let date = document.getElementById('markDate').value;
+        let status = document.getElementById('markStatus').value;
+        let customIn = document.getElementById('markCheckIn').value;
+        let customOut = document.getElementById('markCheckOut').value;
+        let emp = employeesDB.find(e => e.email === email);
+        if(!emp) return;
+        let checkIn = customIn || (status === 'full-day' ? '09:30' : (status === 'half-day' ? '11:00' : '10:15'));
+        let checkOut = customOut || (status === 'full-day' ? '18:30' : (status === 'half-day' ? '16:30' : '11:00'));
+        if(status === 'quarter-day' && !customIn && !customOut) { checkIn = '10:15'; checkOut = '11:00'; }
+        let finalStatus = getAttendanceStatus(checkIn, checkOut);
+        let hours = calcHours(checkIn, checkOut);
+        let reason = getStatusReason(checkIn, checkOut);
+        let existing = attendanceDB.findIndex(r => r.employeeEmail === email && r.date === date);
+        let record = { id: Date.now()+'-'+Math.random(), employeeName: emp.name, employeeId: emp.empId, employeeEmail: email, department: emp.department, date, checkIn, checkOut, status: finalStatus, workingHours: hours, statusReason: reason, timestamp: new Date().toISOString() };
+        if(existing !== -1) attendanceDB[existing] = record;
+        else attendanceDB.push(record);
+        saveAttendance();
+        renderAdminTables();
+        closeMarkModal();
+        showToast(`Attendance for ${emp.name} on ${date} stored as ${finalStatus.replace('-',' ')}`,'#22c55e');
+    });
+
+    // Employee check-in/out
     window.performCheckIn = function() {
-        if(!currentUser||currentUser.role!=='employee'){showToast('Only employees can check-in','#dc2626');return;}
-        if(currentUser.status!=='active'){showToast('Account disabled','#dc2626');return;}
-        const today=getTodayStr();
-        if(getTodaySession(currentUser.email)){showToast('Already checked in today','#eab308');return;}
-        const ci=getCurrentTimeStr();
-        activeSessions[currentUser.email]={checkInTime:ci,date:today, name:currentUser.name, empId:currentUser.empId, department:currentUser.department};
+        if(!currentUser || currentUser.role !== 'employee') return;
+        if(getTodaySession(currentUser.email)) { showToast('Already checked in','#eab308'); return; }
+        let ci = getCurrentTimeStr();
+        activeSessions[currentUser.email] = { checkInTime: ci, date: getTodayStr(), name: currentUser.name, empId: currentUser.empId, department: currentUser.department };
         saveSessions();
         updateTodayUI();
         renderLiveCheckedIn();
         showToast(`✅ Checked in at ${ci}`,'#22c55e');
     };
-    
     window.performCheckOut = function() {
-        if(!currentUser||currentUser.role!=='employee'){showToast('Only employees can check-out','#dc2626');return;}
-        const today=getTodayStr();
-        const session=getTodaySession(currentUser.email);
-        if(!session){showToast("Not checked in today",'#dc2626');return;}
-        const co=getCurrentTimeStr();
-        const status=getAttendanceStatus(session.checkInTime,co);
-        const wh=calcHours(session.checkInTime,co);
-        const reason=getStatusReason(session.checkInTime,co);
-        const existing=attendanceDB.findIndex(r=>r.employeeEmail===currentUser.email&&r.date===today);
-        const rec={id:Date.now()+'-'+Math.random(), employeeName:currentUser.name, employeeId:currentUser.empId, employeeEmail:currentUser.email, department:currentUser.department, date:today, checkIn:session.checkInTime, checkOut:co, status, workingHours:wh, statusReason:reason, timestamp:new Date().toISOString()};
-        if(existing!==-1) attendanceDB[existing]=rec;
+        if(!currentUser || currentUser.role !== 'employee') return;
+        let session = getTodaySession(currentUser.email);
+        if(!session) { showToast("Not checked in",'#dc2626'); return; }
+        let co = getCurrentTimeStr();
+        let status = getAttendanceStatus(session.checkInTime, co);
+        let wh = calcHours(session.checkInTime, co);
+        let reason = getStatusReason(session.checkInTime, co);
+        let today = getTodayStr();
+        let existing = attendanceDB.findIndex(r => r.employeeEmail === currentUser.email && r.date === today);
+        let rec = { id: Date.now()+'-'+Math.random(), employeeName: currentUser.name, employeeId: currentUser.empId, employeeEmail: currentUser.email, department: currentUser.department, date: today, checkIn: session.checkInTime, checkOut: co, status, workingHours: wh, statusReason: reason, timestamp: new Date().toISOString() };
+        if(existing !== -1) attendanceDB[existing] = rec;
         else attendanceDB.push(rec);
         delete activeSessions[currentUser.email];
-        saveSessions(); saveToDatabase();
+        saveSessions(); saveAttendance();
         updateTodayUI(); renderAdminTables(); renderEmployeeHistory(); renderLiveCheckedIn();
-        let emoji=status==='full-day'?'✅ Full Day':(status==='half-day'?'⚠️ Half Day':'🟡 Quarter Day');
-        showToast(`Checked out at ${co} · ${emoji}`,'#22c55e');
+        showToast(`Checked out at ${co}`,'#22c55e');
     };
-    
-    function updateTodayUI() {
-        if(!currentUser||currentUser.role!=='employee') return;
-        const today=getTodayStr();
-        document.getElementById('todayDate').innerText=today;
-        const session=getTodaySession(currentUser.email);
-        const rec=attendanceDB.find(r=>r.employeeEmail===currentUser.email&&r.date===today);
-        if(session){
-            document.getElementById('todayCheckIn').innerHTML=`<strong>${session.checkInTime}</strong> (Active)`;
-            document.getElementById('todayCheckOut').innerHTML='Not checked out';
-            document.getElementById('todayStatus').innerHTML='<span style="background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:40px;">🟡 In Progress</span>';
-            document.getElementById('checkInBtn').disabled=true; document.getElementById('checkOutBtn').disabled=false;
-        } else if(rec&&rec.checkOut){
-            document.getElementById('todayCheckIn').innerHTML=`<strong>${rec.checkIn}</strong>`;
-            document.getElementById('todayCheckOut').innerHTML=`<strong>${rec.checkOut}</strong>`;
-            let cls=rec.status==='full-day'?'status-full':(rec.status==='half-day'?'status-half':'status-quarter');
-            let txt=rec.status==='full-day'?'Full Day':(rec.status==='half-day'?'Half Day':'Quarter Day');
-            document.getElementById('todayStatus').innerHTML=`<span class="status-badge ${cls}">${txt}</span>`;
-            document.getElementById('checkInBtn').disabled=true; document.getElementById('checkOutBtn').disabled=true;
-        } else {
-            document.getElementById('todayCheckIn').innerHTML='Not checked in';
-            document.getElementById('todayCheckOut').innerHTML='Not checked out';
-            document.getElementById('todayStatus').innerHTML='—';
-            document.getElementById('checkInBtn').disabled=false; document.getElementById('checkOutBtn').disabled=true;
-        }
-    }
-    
-    function renderLiveCheckedIn() {
-        const today=getTodayStr();
-        let liveEmps = Object.keys(activeSessions).filter(email=>activeSessions[email].date===today).map(email=>({...activeSessions[email], email}));
-        let search=document.getElementById('liveSearchInput')?.value.toLowerCase()||'';
-        if(search) liveEmps=liveEmps.filter(e=>e.name.toLowerCase().includes(search)||e.empId.toLowerCase().includes(search));
-        document.getElementById('liveCheckedInBody').innerHTML=liveEmps.map(emp=>`<tr><td><strong>${emp.empId}</strong></td><td>${emp.name}</td><td>${emp.department}</td><td><span class="status-badge status-checkedin">🔴 ${emp.checkInTime}</span></td><td><span class="live-badge">Checked In</span></td></tr>`).join('');
-        if(liveEmps.length===0) document.getElementById('liveCheckedInBody').innerHTML='<tr><td colspan="5" style="text-align:center;">No employees checked in today</td></tr>';
-        document.getElementById('statCheckedInNow').innerText=liveEmps.length;
-    }
-    
+
+    function updateTodayUI() { if(!currentUser || currentUser.role!=='employee') return; let today=getTodayStr(); document.getElementById('todayDate').innerText=today; let session=getTodaySession(currentUser.email); let rec=attendanceDB.find(r=>r.employeeEmail===currentUser.email&&r.date===today); if(session){ document.getElementById('todayCheckIn').innerHTML=`<strong>${session.checkInTime}</strong> (Active)`; document.getElementById('todayCheckOut').innerHTML='Not checked out'; document.getElementById('todayStatus').innerHTML='🟡 In Progress'; document.getElementById('checkInBtn').disabled=true; document.getElementById('checkOutBtn').disabled=false; } else if(rec && rec.checkOut){ document.getElementById('todayCheckIn').innerHTML=`<strong>${rec.checkIn}</strong>`; document.getElementById('todayCheckOut').innerHTML=`<strong>${rec.checkOut}</strong>`; let cls=rec.status==='full-day'?'status-full':(rec.status==='half-day'?'status-half':'status-quarter'); let txt=rec.status==='full-day'?'Full Day':(rec.status==='half-day'?'Half Day':'Quarter Day'); document.getElementById('todayStatus').innerHTML=`<span class="status-badge ${cls}">${txt}</span>`; document.getElementById('checkInBtn').disabled=true; document.getElementById('checkOutBtn').disabled=true; } else { document.getElementById('todayCheckIn').innerHTML='Not checked in'; document.getElementById('todayCheckOut').innerHTML='Not checked out'; document.getElementById('todayStatus').innerHTML='—'; document.getElementById('checkInBtn').disabled=false; document.getElementById('checkOutBtn').disabled=true; } }
+
+    function renderLiveCheckedIn() { let today=getTodayStr(); let live = Object.keys(activeSessions).filter(e=>activeSessions[e].date===today).map(e=>({...activeSessions[e]})); let search = document.getElementById('liveSearchInput')?.value.toLowerCase()||''; if(search) live=live.filter(e=>e.name.toLowerCase().includes(search)); document.getElementById('liveCheckedInBody').innerHTML = live.map(emp=>`<tr><td><strong>${emp.empId}</strong></td><td>${emp.name}</td><td>${emp.department}</td><td><span class="status-badge status-checkedin">🔴 ${emp.checkInTime}</span></td><td><span class="live-badge">Checked In</span></td></tr>`).join('')||'<tr><td colspan="5">No check-ins today</td></tr>'; document.getElementById('statCheckedInNow').innerText=live.length; }
+
     function renderAdminTables() {
-        // Employee Table
-        let emps=employeesDB.filter(e=>e.role==='employee');
-        let search=document.getElementById('empSearchInput')?.value.toLowerCase()||'';
-        if(search) emps=emps.filter(e=>e.empId.toLowerCase().includes(search)||e.name.toLowerCase().includes(search)||e.email.toLowerCase().includes(search));
-        document.getElementById('employeeTableBody').innerHTML=emps.map(emp=>`
-            <tr><td><strong>${emp.empId}</strong></td><td>${escapeHtml(emp.name)}</td><td>${emp.email}</td><td>${emp.contact||'—'}</td><td>${emp.department}</td><td>${emp.joinDate}</td>
-            <td><span class="status-badge ${emp.status==='active'?'status-active':'status-inactive'}">${emp.status==='active'?'🟢 Active':'🔴 Inactive'}</span></td>
+        let emps = employeesDB.filter(e=>e.role==='employee');
+        let search = document.getElementById('empSearchInput')?.value.toLowerCase()||'';
+        if(search) emps = emps.filter(e=>e.name.toLowerCase().includes(search)||e.empId.toLowerCase().includes(search)||e.email.toLowerCase().includes(search));
+        document.getElementById('employeeTableBody').innerHTML = emps.map(emp => `
+            <tr><td><strong>${emp.empId}</strong></td><td>${escapeHtml(emp.name)}</td><td>${emp.email}</td><td>${emp.department}</td>
+            <td><span class="status-badge ${emp.status==='active'?'status-active':'status-inactive'}">${emp.status==='active'?'Active':'Inactive'}</span></td>
             <td><button class="btn-icon" onclick="toggleStatus('${emp.email}')"><i class="fas ${emp.status==='active'?'fa-ban':'fa-check-circle'}"></i></button>
-            <button class="btn-icon btn-danger" onclick="deleteEmployee('${emp.email}')"><i class="fas fa-trash"></i></button></td></tr>
+            <button class="mark-btn" onclick="openMarkModal('${emp.email}','${emp.name.replace(/'/g,"\\'")}')"><i class="fas fa-calendar-day"></i> Mark Day</button></td>
         `).join('');
-        
-        // Attendance Table
-        let records=[...attendanceDB];
-        let attSearch=document.getElementById('attSearchInput')?.value.toLowerCase()||'';
-        let dateFilter=document.getElementById('dateFilterInput')?.value||'';
-        let statusFilter=document.getElementById('statusFilterInput')?.value||'';
-        if(attSearch) records=records.filter(r=>r.employeeName.toLowerCase().includes(attSearch));
-        if(dateFilter) records=records.filter(r=>r.date===dateFilter);
-        if(statusFilter) records=records.filter(r=>r.status===statusFilter);
+        let records = [...attendanceDB];
+        let attSearch = document.getElementById('attSearchInput')?.value.toLowerCase()||'';
+        let dateFilter = document.getElementById('dateFilterInput')?.value||'';
+        let statusFilter = document.getElementById('statusFilterInput')?.value||'';
+        if(attSearch) records = records.filter(r=>r.employeeName.toLowerCase().includes(attSearch));
+        if(dateFilter) records = records.filter(r=>r.date===dateFilter);
+        if(statusFilter) records = records.filter(r=>r.status===statusFilter);
         records.sort((a,b)=>b.date.localeCompare(a.date));
-        document.getElementById('attendanceTableBody').innerHTML=records.map(rec=>{
-            let cls=rec.status==='full-day'?'status-full':(rec.status==='half-day'?'status-half':'status-quarter');
-            let txt=rec.status==='full-day'?'Full Day':(rec.status==='half-day'?'Half Day':'Quarter Day');
-            return `<tr>
-                <td>${rec.date}</td><td><strong>${rec.employeeId||'—'}</strong></td><td>${escapeHtml(rec.employeeName)}</td>
-                <td>${rec.department||'—'}</td><td>${rec.checkIn}</td><td>${rec.checkOut}</td>
-                <td>${rec.workingHours}</td>.<span class="status-badge ${cls}">${txt}</span></td>
-                <td><button class="btn-icon btn-danger" onclick="deleteAttendance('${rec.id}')"><i class="fas fa-trash"></i></button></td>
-            </tr>`;
+        document.getElementById('attendanceTableBody').innerHTML = records.map(rec => {
+            let cls = rec.status==='full-day'?'status-full':(rec.status==='half-day'?'status-half':'status-quarter');
+            let txt = rec.status==='full-day'?'Full Day':(rec.status==='half-day'?'Half Day':'Quarter Day');
+            return `<tr><td>${rec.date}</td><td><strong>${rec.employeeId||'—'}</strong></td><td>${escapeHtml(rec.employeeName)}</td><td>${rec.checkIn}</td><td>${rec.checkOut}</td><td>${rec.workingHours}</td><td><span class="status-badge ${cls}">${txt}</span></td><td><button class="btn-icon btn-danger" onclick="deleteAttendance('${rec.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
         }).join('');
-        
-        // Stats
-        document.getElementById('statTotalRecords').innerText=attendanceDB.length;
-        document.getElementById('statFullDays').innerText=attendanceDB.filter(r=>r.status==='full-day').length;
-        document.getElementById('statHalfDays').innerText=attendanceDB.filter(r=>r.status==='half-day').length;
-        document.getElementById('statQuarterDays').innerText=attendanceDB.filter(r=>r.status==='quarter-day').length;
-        let ecount=employeesDB.filter(e=>e.role==='employee');
-        document.getElementById('statTotalEmployees').innerText=ecount.length;
-        document.getElementById('statActiveEmployees').innerText=ecount.filter(e=>e.status==='active').length;
+        document.getElementById('statTotalRecords').innerText = attendanceDB.length;
+        document.getElementById('statFullDays').innerText = attendanceDB.filter(r=>r.status==='full-day').length;
+        document.getElementById('statHalfDays').innerText = attendanceDB.filter(r=>r.status==='half-day').length;
+        document.getElementById('statQuarterDays').innerText = attendanceDB.filter(r=>r.status==='quarter-day').length;
+        let ec = employeesDB.filter(e=>e.role==='employee');
+        document.getElementById('statTotalEmployees').innerText = ec.length;
+        document.getElementById('statActiveEmployees').innerText = ec.filter(e=>e.status==='active').length;
         renderLiveCheckedIn();
     }
-    
-    function renderEmployeeHistory() {
-        if(!currentUser||currentUser.role!=='employee') return;
-        let records=attendanceDB.filter(r=>r.employeeEmail===currentUser.email).sort((a,b)=>b.date.localeCompare(a.date));
-        document.getElementById('empHistoryBody').innerHTML=records.map(rec=>{
-            let cls=rec.status==='full-day'?'status-full':(rec.status==='half-day'?'status-half':'status-quarter');
-            let txt=rec.status==='full-day'?'Full Day':(rec.status==='half-day'?'Half Day':'Quarter Day');
-            return `<tr><td>${rec.date}</td><td>${rec.checkIn}</td><td>${rec.checkOut}</td><td>${rec.workingHours}</td><td><span class="status-badge ${cls}">${txt}</span></td><td><small>${rec.statusReason||'—'}</small></td></tr>`;
-        }).join('');
-        if(records.length===0) document.getElementById('empHistoryBody').innerHTML='<tr><td colspan="6" style="text-align:center;">No records yet</td></tr>';
-    }
-    
-    // Admin Actions
-    window.toggleStatus=function(email){let e=employeesDB.find(e=>e.email===email); if(e){e.status=e.status==='active'?'inactive':'active'; saveEmployees(); renderAdminTables(); showToast(`${e.name} ${e.status==='active'?'activated':'disabled'}`,'#1e5a7a');}};
-    window.deleteEmployee=function(email){if(confirm('Delete employee permanently? Their attendance records will also be deleted.')){employeesDB=employeesDB.filter(e=>e.email!==email); attendanceDB=attendanceDB.filter(r=>r.employeeEmail!==email); saveEmployees(); saveToDatabase(); renderAdminTables(); showToast('Employee deleted','#dc2626');}};
-    window.deleteAttendance=function(id){if(confirm('Delete this attendance record?')){attendanceDB=attendanceDB.filter(r=>r.id!==id); saveToDatabase(); renderAdminTables(); if(currentUser&&currentUser.role==='employee') renderEmployeeHistory(); showToast('Record deleted','#dc2626');}};
-    
-    function clearAllAttendance(){if(confirm('Delete ALL attendance records?')){attendanceDB=[];activeSessions={};saveToDatabase();saveSessions();renderAdminTables();showToast('All attendance cleared','#dc2626');}}
-    function exportToExcel(){if(attendanceDB.length===0){alert('No records');return;}let data=[['Date','Emp ID','Employee','Department','Check-In','Check-Out','Hours','Status','Reason']];attendanceDB.forEach(r=>data.push([r.date,r.employeeId||'—',r.employeeName,r.department||'—',r.checkIn,r.checkOut,r.workingHours,r.status==='full-day'?'Full Day':(r.status==='half-day'?'Half Day':'Quarter Day'),r.statusReason||'—']));const ws=XLSX.utils.aoa_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Attendance');XLSX.writeFile(wb,`Attendance_${new Date().toISOString().slice(0,10)}.xlsx`);showToast('Exported','#15803d');}
-    function exportEmployees(){let data=[['Emp ID','Name','Email','Contact','Department','Join Date','Status']];employeesDB.filter(e=>e.role==='employee').forEach(e=>data.push([e.empId,e.name,e.email,e.contact||'—',e.department,e.joinDate,e.status]));const ws=XLSX.utils.aoa_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Employees');XLSX.writeFile(wb,`Employees_${new Date().toISOString().slice(0,10)}.xlsx`);showToast('Employees exported','#16a34a');}
-    
-    // Manual Employee Registration
-    function addEmployee(e){
-        e.preventDefault();
-        let empId=document.getElementById('newEmpId').value.trim();
-        let name=document.getElementById('newEmpName').value.trim();
-        let email=document.getElementById('newEmpEmail').value.trim();
-        let contact=document.getElementById('newEmpContact').value.trim();
-        let dept=document.getElementById('newEmpDept').value;
-        let joinDate=document.getElementById('newEmpJoinDate').value;
-        let pwd=document.getElementById('newEmpPassword').value.trim();
-        
-        if(!empId||!name||!email||!pwd){alert('Please fill all required fields (ID, Name, Email, Password)');return;}
-        if(employeesDB.find(e=>e.email===email)){alert('Email already exists');return;}
-        if(employeesDB.find(e=>e.empId===empId)){alert('Employee ID already exists');return;}
-        
-        let newEmp={id:empId, empId, name, email, contact, department:dept, joinDate, companyPhone:COMPANY_PHONE, password:pwd, role:'employee', status:'active', registeredAt:new Date().toISOString()};
-        employeesDB.push(newEmp);
-        saveEmployees();
-        renderAdminTables();
-        closeAddEmployeeModal();
-        showToast(`Employee ${name} (${empId}) registered successfully!`,'#22c55e');
-        document.getElementById('addEmployeeForm').reset();
-    }
-    
-    function openAddEmployeeModal(){document.getElementById('addEmployeeModal').style.display='flex';}
-    function closeAddEmployeeModal(){document.getElementById('addEmployeeModal').style.display='none';}
-    
-    // Login Handler
-    function handleLogin(e){
-        e.preventDefault();
-        let email=document.getElementById('loginEmail').value.trim();
-        let pwd=document.getElementById('loginPassword').value;
-        let user=employeesDB.find(u=>u.email===email&&u.password===pwd);
-        if(!user){alert('Invalid credentials');return;}
-        if(user.status!=='active'){alert('Account disabled. Contact admin.');return;}
-        currentUser=user;
-        document.getElementById('authScreen').style.display='none';
-        document.getElementById('appContainer').style.display='block';
-        let isAdmin=currentUser.role==='admin';
-        document.getElementById('adminPanel').style.display=isAdmin?'block':'none';
-        document.getElementById('employeePanel').style.display=isAdmin?'none':'block';
-        document.getElementById('userNameDisplay').innerHTML=`<i class="fas fa-user-circle"></i> ${currentUser.name} (${isAdmin?'Admin':currentUser.department}) | ID: ${currentUser.empId}`;
-        if(!isAdmin){updateTodayUI();setInterval(()=>updateTodayUI(),30000);renderEmployeeHistory();}
-        if(isAdmin){renderAdminTables();setInterval(()=>renderLiveCheckedIn(),10000);
-            document.getElementById('empSearchInput')?.addEventListener('keyup',()=>renderAdminTables());
-            document.getElementById('attSearchInput')?.addEventListener('keyup',()=>renderAdminTables());
-            document.getElementById('dateFilterInput')?.addEventListener('change',()=>renderAdminTables());
-            document.getElementById('statusFilterInput')?.addEventListener('change',()=>renderAdminTables());
-            document.getElementById('liveSearchInput')?.addEventListener('keyup',()=>renderLiveCheckedIn());
-        }
-    }
-    
-    function logout(){currentUser=null;document.getElementById('authScreen').style.display='flex';document.getElementById('appContainer').style.display='none';}
-    
-    // Event Listeners
-    document.querySelectorAll('.role-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');});});
+    function renderEmployeeHistory() { if(!currentUser||currentUser.role!=='employee') return; let records=attendanceDB.filter(r=>r.employeeEmail===currentUser.email).sort((a,b)=>b.date.localeCompare(a.date)); document.getElementById('empHistoryBody').innerHTML=records.map(rec=>{ let cls=rec.status==='full-day'?'status-full':(rec.status==='half-day'?'status-half':'status-quarter'); let txt=rec.status==='full-day'?'Full Day':(rec.status==='half-day'?'Half Day':'Quarter Day'); return `<tr><td>${rec.date}</td><td>${rec.checkIn}</td><td>${rec.checkOut}</td><td>${rec.workingHours}</td><td><span class="status-badge ${cls}">${txt}</span></td><td><small>${rec.statusReason||'—'}</small></td></tr>`; }).join('')||'<tr><td colspan="6">No records</td></tr>'; }
+    window.toggleStatus = function(email){ let e=employeesDB.find(e=>e.email===email); if(e){ e.status=e.status==='active'?'inactive':'active'; saveEmployees(); renderAdminTables(); showToast(`${e.name} ${e.status}`,'#1e5a7a'); } };
+    window.deleteAttendance = function(id){ if(confirm('Delete record?')){ attendanceDB=attendanceDB.filter(r=>r.id!==id); saveAttendance(); renderAdminTables(); if(currentUser&&currentUser.role==='employee') renderEmployeeHistory(); showToast('Deleted','#dc2626'); } };
+    function clearAllAttendance(){ if(confirm('Delete ALL attendance?')){ attendanceDB=[]; activeSessions={}; saveAttendance(); saveSessions(); renderAdminTables(); showToast('All cleared','#dc2626'); } }
+    function exportToExcel(){ if(!attendanceDB.length){ alert('No data'); return; } let data=[['Date','Emp ID','Employee','Check-In','Check-Out','Hours','Status','Reason']]; attendanceDB.forEach(r=>data.push([r.date,r.employeeId,r.employeeName,r.checkIn,r.checkOut,r.workingHours,r.status,r.statusReason])); const ws=XLSX.utils.aoa_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Attendance'); XLSX.writeFile(wb,`Attendance_${getTodayStr()}.xlsx`); showToast('Exported','#15803d'); }
+    function exportEmployees(){ let data=[['Emp ID','Name','Email','Department','Join Date','Status']]; employeesDB.filter(e=>e.role==='employee').forEach(e=>data.push([e.empId,e.name,e.email,e.department,e.joinDate,e.status])); const ws=XLSX.utils.aoa_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Employees'); XLSX.writeFile(wb,`Employees_${getTodayStr()}.xlsx`); showToast('Exported','#16a34a'); }
+    function handleLogin(e){ e.preventDefault(); let email=document.getElementById('loginEmail').value.trim(); let pwd=document.getElementById('loginPassword').value; let user=employeesDB.find(u=>u.email===email && u.password===pwd); if(!user){ alert('Invalid credentials'); return; } if(user.status!=='active'){ alert('Account disabled'); return; } currentUser=user; document.getElementById('authScreen').style.display='none'; document.getElementById('appContainer').style.display='block'; let isAdmin=user.role==='admin'; document.getElementById('adminPanel').style.display=isAdmin?'block':'none'; document.getElementById('employeePanel').style.display=isAdmin?'none':'block'; document.getElementById('userNameDisplay').innerHTML=`<i class="fas fa-user-circle"></i> ${user.name} (${isAdmin?'Admin':user.department})`; if(!isAdmin){ updateTodayUI(); setInterval(()=>updateTodayUI(),30000); renderEmployeeHistory(); } if(isAdmin){ renderAdminTables(); setInterval(()=>renderLiveCheckedIn(),10000); document.getElementById('empSearchInput')?.addEventListener('keyup',()=>renderAdminTables()); document.getElementById('attSearchInput')?.addEventListener('keyup',()=>renderAdminTables()); document.getElementById('dateFilterInput')?.addEventListener('change',()=>renderAdminTables()); document.getElementById('statusFilterInput')?.addEventListener('change',()=>renderAdminTables()); document.getElementById('liveSearchInput')?.addEventListener('keyup',()=>renderLiveCheckedIn()); } }
+    function logout(){ currentUser=null; document.getElementById('authScreen').style.display='flex'; document.getElementById('appContainer').style.display='none'; }
+    function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]); }
+    function showToast(msg,bg){ let t=document.createElement('div'); t.className='toast'; t.textContent=msg; t.style.background=bg; document.body.appendChild(t); setTimeout(()=>t.remove(),2500); }
+    document.querySelectorAll('.role-btn').forEach(btn=>btn.addEventListener('click',function(){ document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); }));
     document.getElementById('loginForm').addEventListener('submit',handleLogin);
     document.getElementById('logoutBtn').addEventListener('click',logout);
     document.getElementById('exportExcelBtn')?.addEventListener('click',exportToExcel);
     document.getElementById('exportEmployeesBtn')?.addEventListener('click',exportEmployees);
     document.getElementById('clearAttendanceBtn')?.addEventListener('click',clearAllAttendance);
-    document.getElementById('openAddEmployeeModal')?.addEventListener('click',openAddEmployeeModal);
-    document.getElementById('addEmployeeForm')?.addEventListener('submit',addEmployee);
-    
-    function escapeHtml(s){if(!s)return '';return s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]);}
-    function showToast(msg,bg){let t=document.createElement('div');t.className='toast';t.textContent=msg;t.style.background=bg;document.body.appendChild(t);setTimeout(()=>t.remove(),2500);}
-    
-    initDatabase();
+    buildPredefinedEmployees();
     document.getElementById('authScreen').style.display='flex';
     document.getElementById('appContainer').style.display='none';
 </script>
